@@ -1,6 +1,7 @@
 // Authentication Module Components
 
-import { Navigate } from 'wouter';
+import { useLocation } from 'wouter';
+import { useEffect } from 'react';
 import { useAuth } from './hooks';
 
 interface ProtectedRouteProps {
@@ -10,13 +11,40 @@ interface ProtectedRouteProps {
 
 export function ProtectedRoute({ children, allowedRoles }: ProtectedRouteProps) {
   const { isAuthenticated, hasAnyRole } = useAuth();
+  const [, navigate] = useLocation();
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      navigate("/login");
+      return;
+    }
+
+    if (allowedRoles && !hasAnyRole(allowedRoles)) {
+      navigate("/dashboard"); // Redirect to dashboard instead of unauthorized
+      return;
+    }
+  }, [isAuthenticated, allowedRoles, hasAnyRole, navigate]);
 
   if (!isAuthenticated) {
-    return <Navigate to="/login" />;
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-600">Redirecting to login...</p>
+        </div>
+      </div>
+    );
   }
 
   if (allowedRoles && !hasAnyRole(allowedRoles)) {
-    return <Navigate to="/unauthorized" />;
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-600">Redirecting...</p>
+        </div>
+      </div>
+    );
   }
 
   return <>{children}</>;

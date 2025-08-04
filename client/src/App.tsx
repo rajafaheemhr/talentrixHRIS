@@ -4,11 +4,13 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { MainNavigation } from "@/components/layout/main-navigation";
 import { authService, type AuthUser } from "@/lib/auth";
 
 // Pages
 import Login from "@/pages/login";
 import Dashboard from "@/pages/dashboard";
+import BambooDashboard from "@/pages/bamboo-dashboard";
 import Candidates from "@/pages/candidates";
 import Employees from "@/pages/employees";
 import CandidateApplication from "@/pages/candidate-application";
@@ -109,19 +111,34 @@ function Router() {
       {/* Protected Routes */}
       <Route path="/dashboard">
         <ProtectedRoute allowedRoles={["admin", "employee"]}>
-          <Dashboard />
+          <div className="flex">
+            <MainNavigation />
+            <div className="flex-1">
+              <BambooDashboard />
+            </div>
+          </div>
         </ProtectedRoute>
       </Route>
 
       <Route path="/candidates">
         <ProtectedRoute allowedRoles={["admin"]}>
-          <Candidates />
+          <div className="flex">
+            <MainNavigation />
+            <div className="flex-1">
+              <Candidates />
+            </div>
+          </div>
         </ProtectedRoute>
       </Route>
 
       <Route path="/employees">
         <ProtectedRoute allowedRoles={["admin", "employee"]}>
-          <Employees />
+          <div className="flex">
+            <MainNavigation />
+            <div className="flex-1">
+              <Employees />
+            </div>
+          </div>
         </ProtectedRoute>
       </Route>
 
