@@ -182,7 +182,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 degree: applicationData.degree,
                 university: applicationData.university,
                 cgpa: applicationData.cgpa?.toString(),
-                coverLetter: applicationData.coverLetter,
+                coverLetter: applicationData.coverLetter || undefined,
               },
               job.requirements
             );
